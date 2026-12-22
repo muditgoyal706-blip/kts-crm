@@ -1,462 +1,465 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KTS CRM | Krishna Tech Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1425;--panel:#111e33;--line:#293d58;--gold:#e5b95c;--teal:#55d6c2;--muted:#91a3bb}
+:root{
+ --bg:#080e1c;--side:#0d1729;--panel:#111e33;--panel2:#172740;
+ --line:#263b55;--gold:#e9bd61;--teal:#45d6c1;--text:#edf3fb;
+ --muted:#91a3bb;--red:#f17878;--green:#68d6a0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#edf3fb;font:14px system-ui}
-main{max-width:1250px;margin:auto;padding:22px}
-.top,.actions,.filters{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;gap:12px;align-items:center}
-.logo{background:var(--gold);color:#142033;border-radius:12px;padding:12px;font-weight:900}
-h1{margin:0;color:var(--gold)}
-p,.muted,.hint{color:var(--muted)}
-.card,.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}
-button{background:var(--gold);color:#17243a;border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer}
-button.alt{background:#20334e;color:#fff;border:1px solid #3a506d}
-input,select,textarea{background:#0c192b;color:#fff;border:1px solid #344b68;border-radius:8px;padding:10px;width:100%;margin:5px 0 12px}
-label{color:var(--muted);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{margin:0}
-.stat strong{display:block;font-size:25px;margin-top:7px}
-.filters input{max-width:270px}
-.filters select{max-width:190px}
-.scroll{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:11px;text-transform:uppercase}
-.small{font-size:12px;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Arial}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:11px 15px;background:var(--gold);color:#142033;font-weight:750}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.secondary{background:#20334e;color:white;border-color:#344b68}
+button.danger{background:#542b39;color:#ffd9df;border-color:#814153}
+input,select,textarea{width:100%;background:#0b192b;color:white;border:1px solid #344b68;border-radius:9px;padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #45d6c122}
+label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}
 a{color:var(--teal)}
 .hidden{display:none!important}
-.auth{max-width:420px;margin:9vh auto}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.badge{border-radius:30px;padding:4px 8px;background:#263b55;font-size:11px}
-@media(max-width:700px){
-main{padding:12px}
-.stats{grid-template-columns:1fr 1fr}
-.grid{grid-template-columns:1fr}
-.filters>*{max-width:none!important;flex:1 1 100%}
+#auth{max-width:420px;margin:10vh auto;background:var(--panel);padding:28px;border:1px solid var(--line);border-radius:18px}
+#auth h1{color:var(--gold)}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;background:var(--side);border-right:1px solid var(--line);padding:22px 14px;position:fixed;inset:0 auto 0 0;z-index:5;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:11px;padding:5px 8px 24px}
+.logo-mark{background:linear-gradient(135deg,#f5d27c,#b77e27);color:#152035;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:950;font-size:20px}
+.logo strong{font-size:19px;color:var(--gold);display:block}
+.logo small{color:var(--muted)}
+.menu-label{font-size:10px;color:#71839b;letter-spacing:1.5px;padding:14px 12px 7px}
+.nav{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#aebdd0;border:1px solid transparent;margin:3px 0;padding:12px;border-radius:10px;font-weight:600}
+.nav:hover,.nav.active{background:linear-gradient(100deg,#263d5c,#192b44);border-color:#3c5878;color:white;box-shadow:0 0 16px #45d6c122}
+.nav.active{color:var(--gold)}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.side-bottom{margin-top:25px;border-top:1px solid var(--line);padding-top:14px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 30px;max-width:1800px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.topbar h1{font-size:25px;margin:0;color:var(--text)}
+.sub{color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+.card,.stat{background:linear-gradient(145deg,#14233b,#101c30);border:1px solid var(--line);border-radius:15px;padding:18px}
+.stat{min-height:110px}
+.stat span{color:var(--muted)}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.stat.gold strong{color:var(--gold)}
+.stat.teal strong{color:var(--teal)}
+.stat.red strong{color:var(--red)}
+.section{display:none}
+.section.active{display:block}
+.section-title{font-size:21px;margin:0 0 5px}
+.section-desc{color:var(--muted);margin:0 0 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart{height:210px;display:flex;align-items:end;gap:15px;padding:20px 5px 5px}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}
+.bar{width:min(42px,75%);min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(#e9bd61,#9c7131)}
+.bar.teal{background:linear-gradient(#45d6c1,#1b827c)}
+.bar.red{background:linear-gradient(#f17878,#883e50)}
+.bar-wrap small{color:var(--muted);font-size:11px;text-align:center}
+.bar-wrap b{font-size:11px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.toolbar>*{flex:1;min-width:145px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:10px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+td{font-size:13px}
+td b{font-size:14px}
+.muted{color:var(--muted)}
+.badge{display:inline-block;border-radius:30px;padding:5px 9px;background:#263b55;font-size:11px}
+.badge.green{background:#173d35;color:#8be6b8}
+.badge.red{background:#4a2634;color:#ffadb8}
+.badge.gold{background:#4b3b20;color:#f5d27c}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 13px}
+.form-actions{display:flex;gap:9px;margin-top:14px}
+.notice{padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:35px}
+#mobileMenu{display:none}
+@media(max-width:900px){
+ .sidebar{width:70px;padding:15px 8px}
+ .logo{justify-content:center;padding:5px 0 20px}
+ .logo>div:last-child,.menu-label,.nav .navtext,.side-bottom .navtext{display:none}
+ .nav{justify-content:center;padding:13px 5px}
+ .main{margin-left:70px;width:calc(100% - 70px);padding:18px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .main{padding:13px}
+ .topbar{align-items:flex-start;flex-direction:column}
+ .cards{gap:8px}
+ .stat{padding:13px;min-height:90px}
+ .stat strong{font-size:23px}
+ .grid2,.formgrid{grid-template-columns:1fr}
+ .actions{width:100%}
+ .actions button{flex:1}
 }
 </style>
 </head>
 <body>
-<main>
 
-<section id="auth" class="card auth">
-<div class="brand">
-<div class="logo">K</div>
-<div><h1>Krishna Tech Studio</h1><div class="small">KTS CRM · Private workspace</div></div>
-</div>
-<h2>Sign in</h2>
-<p>Access your business leads from any device.</p>
-<label>Email</label><input id="email" type="email" autocomplete="username">
-<label>Password</label><input id="password" type="password" autocomplete="current-password">
-<button id="signin">Sign in</button>
-<button class="alt" id="signup">Create account</button>
-<p class="hint">Create your account once. If email confirmation is enabled, verify your email before signing in.</p>
+<section id="auth">
+ <div class="logo">
+  <div class="logo-mark">K</div>
+  <div><h1>Krishna Tech Studio</h1><small>KTS CRM · Private workspace</small></div>
+ </div>
+ <h2>Welcome back</h2>
+ <p class="muted">Sign in to manage your business leads.</p>
+ <label>Email</label><input id="email" type="email" autocomplete="username">
+ <label>Password</label><input id="password" type="password" autocomplete="current-password">
+ <br><br>
+ <button id="signin">Sign in</button>
+ <button class="secondary" id="signup">Create account</button>
+ <p class="muted">Use the same account you created in the previous CRM.</p>
 </section>
 
-<section id="app" class="hidden">
-<header class="top">
-<div class="brand">
-<div class="logo">K</div>
-<div><h1>KTS CRM</h1><div class="small">Krishna Tech Studio · Lead management</div></div>
-</div>
-<div class="actions">
-<button class="alt" id="importOpen">Import leads</button>
-<button id="add">+ Add lead</button>
-<button class="alt" id="logout">Sign out</button>
-</div>
-</header>
+<div id="app" class="app hidden">
+<aside class="sidebar">
+ <div class="logo">
+  <div class="logo-mark">K</div>
+  <div><strong>KTS CRM</strong><small>Krishna Tech Studio</small></div>
+ </div>
 
-<div class="stats">
-<div class="stat">Total leads<strong id="total">0</strong></div>
-<div class="stat">New leads<strong id="newCount">0</strong></div>
-<div class="stat">Follow-ups due<strong id="due">0</strong></div>
-<div class="stat">Won<strong id="won">0</strong></div>
-</div>
+ <div class="menu-label">WORKSPACE</div>
+ <button class="nav active" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Dashboard</span></button>
+ <button class="nav" data-page="leads"><span class="ico">♙</span><span class="navtext">All Leads</span></button>
+ <button class="nav" data-page="followups"><span class="ico">◷</span><span class="navtext">Follow-ups</span></button>
+ <button class="nav" data-page="duplicates"><span class="ico">⧉</span><span class="navtext">Duplicate Review</span></button>
 
-<section class="card">
-<div class="filters">
-<input id="search" placeholder="Search business, phone, city, category">
-<select id="cityFilter"><option value="">All cities</option></select>
-<select id="webFilter">
-<option value="">All website statuses</option>
-<option value="available">Website available</option>
-<option value="no_website">No website</option>
-<option value="unknown">Unknown</option>
-<option value="needs_verification">Needs verification</option>
-</select>
-<select id="salesFilter">
-<option value="">All sales statuses</option>
-<option value="new_lead">New lead</option>
-<option value="contacted">Contacted</option>
-<option value="interested">Interested</option>
-<option value="thinking">Thinking</option>
-<option value="price_issue">Price issue</option>
-<option value="follow_up">Follow-up</option>
-<option value="not_interested">Not interested</option>
-<option value="won">Won</option>
-<option value="lost">Lost</option>
-</select>
-<button class="alt" id="export">Export CSV</button>
-</div>
-<div class="scroll">
-<table>
-<thead><tr><th>Business</th><th>Phone</th><th>Location</th><th>Website</th><th>Sales status</th><th>Follow-up</th><th>Edit</th></tr></thead>
-<tbody id="rows"></tbody>
-</table>
-</div>
-<p id="empty" class="muted">No leads yet. Add a lead or import scraper data.</p>
-</section>
-</section>
+ <div class="menu-label">SALES MANAGEMENT</div>
+ <button class="nav" data-page="pipeline"><span class="ico">⇢</span><span class="navtext">Sales Pipeline</span></button>
+ <button class="nav" data-page="won"><span class="ico">✓</span><span class="navtext">Won Leads</span></button>
+ <button class="nav" data-page="lost"><span class="ico">×</span><span class="navtext">Lost / Closed</span></button>
 
-<section id="leadPanel" class="card hidden">
-<h2 id="formHeading">Add lead</h2>
-<form id="leadForm">
-<input id="leadId" type="hidden">
-<div class="grid">
-<div><label>Business name *</label><input id="business_name" required></div>
-<div><label>Category</label><input id="category"></div>
-<div><label>Phone</label><input id="phone"></div>
-<div><label>WhatsApp</label><input id="whatsapp"></div>
-<div><label>City</label><input id="city"></div>
-<div><label>Area / locality</label><input id="area"></div>
-<div><label>Address</label><input id="address"></div>
-<div><label>Business website URL</label><input id="website_url" placeholder="https://..."></div>
-<div><label>Website status</label>
-<select id="website_status">
-<option value="unknown">Unknown</option>
-<option value="available">Available</option>
-<option value="no_website">No website</option>
-<option value="needs_verification">Needs verification</option>
-</select></div>
-<div><label>Sales status</label>
-<select id="sales_status">
-<option value="new_lead">New lead</option>
-<option value="contacted">Contacted</option>
-<option value="interested">Interested</option>
-<option value="thinking">Thinking</option>
-<option value="price_issue">Price issue</option>
-<option value="follow_up">Follow-up</option>
-<option value="not_interested">Not interested</option>
-<option value="won">Won</option>
-<option value="lost">Lost</option>
-</select></div>
-<div><label>Contact outcome</label>
-<select id="contact_outcome">
-<option value="not_attempted">Not attempted</option>
-<option value="connected">Connected</option>
-<option value="no_answer">No answer</option>
-<option value="seen_no_reply">Seen, no reply</option>
-<option value="switched_off">Switched off</option>
-<option value="out_of_coverage">Out of coverage</option>
-<option value="invalid_number">Invalid number</option>
-<option value="retry_later">Retry later</option>
-</select></div>
-<div><label>Next follow-up</label><input id="next_follow_up_at" type="datetime-local"></div>
-<div><label>Package interest</label>
-<select id="package_interest">
-<option value="">Not set</option>
-<option>Advanced ₹6,999</option>
-<option>Premium ₹9,999</option>
-</select></div>
-<div><label>Google Maps listing URL</label><input id="google_maps_url"></div>
-<div><label>Notes</label><textarea id="notes"></textarea></div>
-</div>
-<button type="submit">Save lead</button>
-<button type="button" class="alt" id="cancel">Cancel</button>
-</form>
-</section>
+ <div class="menu-label">TOOLS & REPORTS</div>
+ <button class="nav" data-page="import"><span class="ico">⇧</span><span class="navtext">Import Leads</span></button>
+ <button class="nav" data-page="reports"><span class="ico">▥</span><span class="navtext">Reports</span></button>
+ <button class="nav" data-page="settings"><span class="ico">⚙</span><span class="navtext">Settings</span></button>
 
-<section id="importPanel" class="card hidden">
-<h2>Import scraper data</h2>
-<p class="hint">Upload CSV or paste tab-separated rows copied from Instant Data Scraper. Google Maps scraper columns are supported, including qBF1Pd, W4Efsd, W4Efsd 3 and hfpxzc href.</p>
-<label>CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv">
-<label>Or paste copied rows</label><textarea id="paste" rows="7"></textarea>
-<button id="doImport">Import</button>
-<button class="alt" id="cancelImport">Close</button>
-<p id="importInfo" class="small"></p>
-</section>
+ <div class="side-bottom">
+  <button class="nav" id="logout"><span class="ico">↪</span><span class="navtext">Sign out</span></button>
+ </div>
+</aside>
 
-<p class="small">KTS CRM · Independent project and database. Records are protected by account-level database policies.</p>
+<main class="main">
+ <header class="topbar">
+  <div><h1 id="pageTitle">Dashboard</h1><div class="sub">Krishna Tech Studio · Business growth workspace</div></div>
+  <div class="actions">
+   <button class="secondary" id="quickImport">⇧ Import</button>
+   <button id="quickAdd">+ Add Lead</button>
+  </div>
+ </header>
+
+ <section id="dashboard" class="section active">
+  <p class="section-desc">Your business activity at a glance.</p>
+  <div class="cards">
+   <div class="stat gold"><span>Total Leads</span><strong id="total">0</strong></div>
+   <div class="stat"><span>New Leads</span><strong id="newCount">0</strong></div>
+   <div class="stat teal"><span>Follow-ups Due</span><strong id="due">0</strong></div>
+   <div class="stat"><span>Won Leads</span><strong id="wonCount">0</strong></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h3>Sales Pipeline</h3><p class="muted">Lead distribution by current status</p><div id="pipelineChart" class="chart"></div></div>
+   <div class="card"><h3>Website Opportunities</h3><p class="muted">Website status of saved businesses</p><div id="websiteChart" class="chart"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h3>Recent Leads</h3><div class="table-wrap"><table><thead><tr><th>Business</th><th>Location</th><th>Sales Status</th><th>Phone</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+  </div>
+ </section>
+
+ <section id="leads" class="section">
+  <h2 class="section-title">All Leads</h2><p class="section-desc">Search, filter and manage your business prospects.</p>
+  <div class="toolbar">
+   <input id="search" placeholder="Search business, phone, city...">
+   <select id="cityFilter"><option value="">All cities</option></select>
+   <select id="salesFilter"><option value="">All sales statuses</option></select>
+   <select id="webFilter"><option value="">All website statuses</option><option value="available">Website available</option><option value="no_website">No website</option><option value="unknown">Unknown</option><option value="needs_verification">Needs verification</option></select>
+  </div>
+  <div class="card table-wrap"><table><thead><tr><th>Business</th><th>Phone</th><th>Location</th><th>Website</th><th>Sales Status</th><th>Follow-up</th><th>Edit</th></tr></thead><tbody id="leadRows"></tbody></table><div id="leadEmpty" class="empty hidden">No matching leads found.</div></div>
+ </section>
+
+ <section id="followups" class="section">
+  <h2 class="section-title">Follow-up Center</h2><p class="section-desc">Leads that need your attention.</p>
+  <div class="card table-wrap"><table><thead><tr><th>Business</th><th>Phone</th><th>Outcome</th><th>Next Follow-up</th><th>Edit</th></tr></thead><tbody id="followRows"></tbody></table></div>
+ </section>
+
+ <section id="duplicates" class="section">
+  <h2 class="section-title">Duplicate Review</h2>
+  <p class="section-desc">Possible duplicate records are grouped here. The oldest record is kept as the original. Review before deleting anything.</p>
+  <div class="cards">
+   <div class="stat red"><span>Possible Duplicates</span><strong id="duplicateCount">0</strong></div>
+   <div class="stat"><span>Groups to Review</span><strong id="duplicateGroups">0</strong></div>
+  </div>
+  <div class="notice">Matching is based on identical phone numbers or matching business name and city. Similar names may belong to different businesses, so check before deleting.</div>
+  <div class="card table-wrap" style="margin-top:14px"><table><thead><tr><th>Business</th><th>Phone</th><th>City</th><th>Original Record</th><th>Duplicate Record</th><th>Action</th></tr></thead><tbody id="duplicateRows"></tbody></table></div>
+ </section>
+
+ <section id="pipeline" class="section">
+  <h2 class="section-title">Sales Pipeline</h2><p class="section-desc">Track prospects from first contact to closing.</p>
+  <div id="pipelineCards" class="cards"></div>
+ </section>
+
+ <section id="won" class="section">
+  <h2 class="section-title">Won Leads</h2><p class="section-desc">Businesses successfully converted.</p>
+  <div class="card table-wrap"><table><thead><tr><th>Business</th><th>Phone</th><th>Location</th><th>Package</th><th>Edit</th></tr></thead><tbody id="wonRows"></tbody></table></div>
+ </section>
+
+ <section id="lost" class="section">
+  <h2 class="section-title">Lost / Closed Leads</h2><p class="section-desc">Not interested or closed opportunities.</p>
+  <div class="card table-wrap"><table><thead><tr><th>Business</th><th>Phone</th><th>Location</th><th>Status</th><th>Edit</th></tr></thead><tbody id="lostRows"></tbody></table></div>
+ </section>
+
+ <section id="import" class="section">
+  <h2 class="section-title">Import Leads</h2><p class="section-desc">Upload CSV from Instant Data Scraper. Import protection checks existing records and repeated rows in the same file.</p>
+  <div class="card">
+   <label>Choose CSV file</label><input id="csvFile" type="file" accept=".csv,text/csv">
+   <label>Or paste copied CSV / tab-separated rows</label><textarea id="paste" rows="7" placeholder="Paste header row and business rows here..."></textarea>
+   <br><br><button id="doImport">Import Leads</button>
+   <div id="importInfo" class="notice">Choose a file or paste rows to begin.</div>
+  </div>
+ </section>
+
+ <section id="reports" class="section">
+  <h2 class="section-title">Reports & Analytics</h2><p class="section-desc">A summary of lead generation and sales progress.</p>
+  <div class="cards">
+   <div class="stat"><span>Contacted</span><strong id="reportContacted">0</strong></div>
+   <div class="stat"><span>Interested</span><strong id="reportInterested">0</strong></div>
+   <div class="stat teal"><span>Won</span><strong id="reportWon">0</strong></div>
+   <div class="stat red"><span>Not Interested / Lost</span><strong id="reportLost">0</strong></div>
+  </div>
+  <div class="card"><h3>Export your lead data</h3><p class="muted">Download your saved leads as a CSV backup.</p><button id="export">Export CSV</button></div>
+ </section>
+
+ <section id="settings" class="section">
+  <h2 class="section-title">Workspace Settings</h2><p class="section-desc">KTS CRM workspace information.</p>
+  <div class="card"><h3>Krishna Tech Studio</h3><p class="muted">Private lead management workspace.</p><p>Database: Connected Supabase project</p><p>Import: CSV and tab-separated data</p><p>Duplicate review: Phone and business/city matching</p><p class="muted">STOCKPRO is separate and is not connected to this CRM.</p></div>
+ </section>
+
+ <section id="leadPanel" class="card hidden">
+  <h2 id="formHeading">Add Lead</h2>
+  <form id="leadForm">
+   <input id="leadId" type="hidden">
+   <div class="formgrid">
+    <div><label>Business name *</label><input id="business_name" required></div>
+    <div><label>Category</label><input id="category"></div>
+    <div><label>Phone</label><input id="phone"></div>
+    <div><label>WhatsApp number</label><input id="whatsapp"></div>
+    <div><label>City</label><input id="city"></div>
+    <div><label>Area / locality</label><input id="area"></div>
+    <div><label>Address</label><input id="address"></div>
+    <div><label>Business website URL</label><input id="website_url" placeholder="https://..."></div>
+    <div><label>Website status</label><select id="website_status"><option value="unknown">Unknown</option><option value="available">Available</option><option value="no_website">No website</option><option value="needs_verification">Needs verification</option></select></div>
+    <div><label>Sales status</label><select id="sales_status"><option value="new_lead">New lead</option><option value="contacted">Contacted</option><option value="interested">Interested</option><option value="thinking">Thinking</option><option value="price_issue">Price issue</option><option value="follow_up">Follow-up</option><option value="not_interested">Not interested</option><option value="won">Won</option><option value="lost">Lost</option></select></div>
+    <div><label>Contact outcome</label><select id="contact_outcome"><option value="not_attempted">Not attempted</option><option value="connected">Connected</option><option value="no_answer">No answer</option><option value="seen_no_reply">Seen, no reply</option><option value="switched_off">Switched off</option><option value="out_of_coverage">Out of coverage</option><option value="invalid_number">Invalid number</option><option value="retry_later">Retry later</option></select></div>
+    <div><label>Next follow-up</label><input id="next_follow_up_at" type="datetime-local"></div>
+    <div><label>Package interest</label><select id="package_interest"><option value="">Not set</option><option>Advanced ₹6,999</option><option>Premium ₹9,999</option></select></div>
+    <div><label>Google Maps listing URL</label><input id="google_maps_url"></div>
+    <div><label>Notes</label><textarea id="notes"></textarea></div>
+   </div>
+   <div class="form-actions"><button type="submit">Save Lead</button><button type="button" class="secondary" id="cancel">Cancel</button></div>
+  </form>
+ </section>
+ <p class="muted" style="font-size:11px;margin-top:25px">KTS CRM · Krishna Tech Studio · Independent project and database.</p>
 </main>
+</div>
 
 <script type="module">
 import{createClient}from'https://esm.sh/@supabase/supabase-js@2';
 
 const db=createClient(
-'https://qnsrkhqvrnifbstkjfqh.supabase.co',
-'sb_publishable_--YcJOu0TvF59v33uikZRw_P_7A5-Yk'
+ 'https://qnsrkhqvrnifbstkjfqh.supabase.co',
+ 'sb_publishable_--YcJOu0TvF59v33uikZRw_P_7A5-Yk'
 );
 
 const $=id=>document.getElementById(id);
 let leads=[];
-
-const salesNames={
-new_lead:'New lead',
-contacted:'Contacted',
-interested:'Interested',
-thinking:'Thinking',
-price_issue:'Price issue',
-follow_up:'Follow-up',
-not_interested:'Not interested',
-won:'Won',
-lost:'Lost'
-};
-
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-function notice(s){$('importInfo').textContent=s}
+const fields=['business_name','category','phone','whatsapp','city','area','address','website_url','website_status','sales_status','contact_outcome','next_follow_up_at','package_interest','google_maps_url','notes'];
+const names={new_lead:'New lead',contacted:'Contacted',interested:'Interested',thinking:'Thinking',price_issue:'Price issue',follow_up:'Follow-up',not_interested:'Not interested',won:'Won',lost:'Lost'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits=s=>String(s||'').replace(/\D/g,'');
+const clean=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const phoneKey=x=>digits(x.phone||x.whatsapp);
+const nameCityKey=x=>clean(x.business_name)+'|'+clean(x.city);
+const due=x=>x.next_follow_up_at&&new Date(x.next_follow_up_at)<=new Date()&&!['won','lost','not_interested'].includes(x.sales_status);
 
 async function load(){
-const{data,error}=await db.from('leads').select('*').order('created_at',{ascending:false});
-if(error){alert(error.message);return}
-leads=data||[];
-render();
+ const{data,error}=await db.from('leads').select('*').order('created_at',{ascending:true});
+ if(error){alert('Database error: '+error.message);return}
+ leads=data||[];renderAll();
 }
-
-function render(){
-const q=$('search').value.toLowerCase();
-const city=$('cityFilter').value;
-const web=$('webFilter').value;
-const status=$('salesFilter').value;
-
-const shown=leads.filter(x=>
-(!q||[x.business_name,x.phone,x.city,x.area,x.category].some(v=>String(v||'').toLowerCase().includes(q)))&&
-(!city||x.city===city)&&(!web||x.website_status===web)&&(!status||x.sales_status===status)
-);
-
-$('total').textContent=leads.length;
-$('newCount').textContent=leads.filter(x=>x.sales_status==='new_lead').length;
-$('won').textContent=leads.filter(x=>x.sales_status==='won').length;
-$('due').textContent=leads.filter(x=>x.next_follow_up_at&&new Date(x.next_follow_up_at)<=new Date()&&!['won','lost','not_interested'].includes(x.sales_status)).length;
-
-const cities=[...new Set(leads.map(x=>x.city).filter(Boolean))].sort();
-const old=$('cityFilter').value;
-$('cityFilter').innerHTML='<option value="">All cities</option>'+cities.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
-$('cityFilter').value=cities.includes(old)?old:'';
-
-$('rows').innerHTML=shown.map(x=>
-'<tr><td><b>'+esc(x.business_name)+'</b><div class="small">'+esc(x.category||'')+'</div></td>'+
-'<td>'+esc(x.phone||'—')+(x.phone?'<div class="small"><a href="tel:'+esc(x.phone)+'">Call</a> · <a target="_blank" href="https://wa.me/'+esc(String(x.whatsapp||x.phone).replace(/\D/g,''))+'">WhatsApp</a></div>':'')+'</td>'+
-'<td>'+esc([x.area,x.city].filter(Boolean).join(', ')||'—')+'</td>'+
-'<td><span class="badge">'+esc(x.website_status||'unknown')+'</span>'+(x.website_url?'<div class="small"><a target="_blank" href="'+esc(x.website_url)+'">Open website</a></div>':'')+'</td>'+
-'<td><select data-status="'+x.id+'">'+Object.entries(salesNames).map(([k,v])=>'<option value="'+k+'" '+(x.sales_status===k?'selected':'')+'>'+v+'</option>').join('')+'</select></td>'+
-'<td>'+(x.next_follow_up_at?new Date(x.next_follow_up_at).toLocaleString():'—')+'</td>'+
-'<td><button class="alt" data-edit="'+x.id+'">Edit</button></td></tr>'
-).join('');
-
-$('empty').classList.toggle('hidden',shown.length>0);
+function showPage(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('.nav[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const titles={dashboard:'Dashboard',leads:'All Leads',followups:'Follow-ups',duplicates:'Duplicate Review',pipeline:'Sales Pipeline',won:'Won Leads',lost:'Lost / Closed',import:'Import Leads',reports:'Reports & Analytics',settings:'Settings'};
+ $('pageTitle').textContent=titles[id]||'KTS CRM';
+ if(id==='leads')renderLeads();
 }
+document.querySelectorAll('.nav[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('quickAdd').onclick=()=>openForm();
+$('quickImport').onclick=()=>showPage('import');
 
-const fields=[
-'business_name','category','phone','whatsapp','city','area','address',
-'website_url','website_status','sales_status','contact_outcome',
-'next_follow_up_at','package_interest','google_maps_url','notes'
-];
+function chart(el,items){
+ const max=Math.max(1,...items.map(x=>x[1]));
+ $(el).innerHTML=items.map(([label,val,color])=>`<div class="bar-wrap"><b>${val}</b><div class="bar ${color||''}" style="height:${Math.max(3,val/max*135)}px"></div><small>${esc(label)}</small></div>`).join('');
+}
+function duplicateGroups(){
+ const map=new Map();
+ leads.forEach(x=>{
+  const p=phoneKey(x),k=p?'phone:'+p:'name:'+nameCityKey(x);
+  if(!p&&!x.business_name)return;
+  if(!map.has(k))map.set(k,[]);
+  map.get(k).push(x);
+ });
+ return [...map.values()].filter(g=>g.length>1).map(g=>g.sort((a,b)=>new Date(a.created_at||0)-new Date(b.created_at||0)));
+}
+function renderAll(){
+ const total=leads.length,groups=duplicateGroups();
+ $('total').textContent=total;
+ $('newCount').textContent=leads.filter(x=>x.sales_status==='new_lead').length;
+ $('due').textContent=leads.filter(due).length;
+ $('wonCount').textContent=leads.filter(x=>x.sales_status==='won').length;
+ chart('pipelineChart',Object.entries(names).map(([k,v])=>[v,leads.filter(x=>x.sales_status===k).length,k==='won'?'teal':k==='lost'?'red':'']));
+ chart('websiteChart',[['Available',leads.filter(x=>x.website_status==='available').length,'teal'],['No website',leads.filter(x=>x.website_status==='no_website').length,'red'],['Unknown',leads.filter(x=>!x.website_status||x.website_status==='unknown').length,''],['Verify',leads.filter(x=>x.website_status==='needs_verification').length,'']]);
+ $('recentRows').innerHTML=leads.slice(-6).reverse().map(x=>`<tr><td><b>${esc(x.business_name)}</b></td><td>${esc(x.city||x.area||'—')}</td><td>${esc(names[x.sales_status]||x.sales_status||'New lead')}</td><td>${esc(x.phone||'—')}</td></tr>`).join('');
+ $('reportContacted').textContent=leads.filter(x=>x.sales_status==='contacted').length;
+ $('reportInterested').textContent=leads.filter(x=>x.sales_status==='interested').length;
+ $('reportWon').textContent=leads.filter(x=>x.sales_status==='won').length;
+ $('reportLost').textContent=leads.filter(x=>['lost','not_interested'].includes(x.sales_status)).length;
+ $('pipelineCards').innerHTML=Object.entries(names).map(([k,v])=>`<div class="stat"><span>${v}</span><strong>${leads.filter(x=>x.sales_status===k).length}</strong></div>`).join('');
+ $('duplicateCount').textContent=groups.reduce((n,g)=>n+g.length-1,0);
+ $('duplicateGroups').textContent=groups.length;
+ $('duplicateRows').innerHTML=groups.flatMap(g=>g.slice(1).map(x=>`<tr><td><b>${esc(x.business_name)}</b></td><td>${esc(x.phone||'—')}</td><td>${esc(x.city||'—')}</td><td><span class="badge green">Original kept</span></td><td><span class="badge red">Possible duplicate</span></td><td><button class="danger" data-delete="${esc(x.id)}">Delete duplicate</button></td></tr>`)).join('');
+ $('followRows').innerHTML=leads.filter(due).map(x=>`<tr><td>${esc(x.business_name)}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.contact_outcome||'Not attempted')}</td><td>${esc(new Date(x.next_follow_up_at).toLocaleString())}</td><td><button class="secondary" data-edit="${esc(x.id)}">Edit</button></td></tr>`).join('');
+ $('wonRows').innerHTML=leads.filter(x=>x.sales_status==='won').map(x=>`<tr><td>${esc(x.business_name)}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.city||x.area||'—')}</td><td>${esc(x.package_interest||'—')}</td><td><button class="secondary" data-edit="${esc(x.id)}">Edit</button></td></tr>`).join('');
+ $('lostRows').innerHTML=leads.filter(x=>['lost','not_interested'].includes(x.sales_status)).map(x=>`<tr><td>${esc(x.business_name)}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.city||'—')}</td><td>${esc(names[x.sales_status])}</td><td><button class="secondary" data-edit="${esc(x.id)}">Edit</button></td></tr>`).join('');
+ const cities=[...new Set(leads.map(x=>x.city).filter(Boolean))].sort(),old=$('cityFilter').value;
+ $('cityFilter').innerHTML='<option value="">All cities</option>'+cities.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ $('cityFilter').value=cities.includes(old)?old:'';
+ $('salesFilter').innerHTML='<option value="">All sales statuses</option>'+Object.entries(names).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+ renderLeads();
+}
+function renderLeads(){
+ const q=clean($('search').value),city=$('cityFilter').value,web=$('webFilter').value,status=$('salesFilter').value;
+ const list=leads.filter(x=>(!q||[x.business_name,x.phone,x.city,x.area,x.category].some(v=>clean(v).includes(q)))&&(!city||x.city===city)&&(!web||x.website_status===web)&&(!status||x.sales_status===status));
+ $('leadRows').innerHTML=list.map(x=>`<tr>
+ <td><b>${esc(x.business_name)}</b><div class="muted">${esc(x.category||'')}</div></td>
+ <td>${esc(x.phone||'—')}${x.phone?`<div class="muted"><a href="tel:${esc(x.phone)}">Call</a> · <a target="_blank" href="https://wa.me/${digits(x.whatsapp||x.phone)}">WhatsApp</a></div>`:''}</td>
+ <td>${esc([x.area,x.city].filter(Boolean).join(', ')||'—')}</td>
+ <td><span class="badge">${esc(x.website_status||'unknown')}</span>${x.website_url?`<div><a target="_blank" href="${esc(x.website_url)}">Open website</a></div>`:''}</td>
+ <td><select data-status="${esc(x.id)}">${Object.entries(names).map(([k,v])=>`<option value="${k}" ${x.sales_status===k?'selected':''}>${v}</option>`).join('')}</select></td>
+ <td>${x.next_follow_up_at?esc(new Date(x.next_follow_up_at).toLocaleDateString()):'—'}</td>
+ <td><button class="secondary" data-edit="${esc(x.id)}">Edit</button></td></tr>`).join('');
+ $('leadEmpty').classList.toggle('hidden',list.length>0);
+}
+['search','cityFilter','salesFilter','webFilter'].forEach(id=>$(id).addEventListener('input',renderLeads));
 
 function openForm(x){
-$('leadForm').reset();
-$('leadId').value=x?.id||'';
-$('formHeading').textContent=x?'Edit lead':'Add lead';
-for(const k of fields){
-if(x&&x[k]!=null){
-$(k).value=k==='next_follow_up_at'?new Date(x[k]).toISOString().slice(0,16):x[k];
+ $('leadForm').reset();$('leadId').value=x?.id||'';
+ $('formHeading').textContent=x?'Edit Lead':'Add Lead';
+ fields.forEach(k=>{if(x&&x[k]!=null)$(k).value=k==='next_follow_up_at'?new Date(x[k]).toISOString().slice(0,16):x[k]});
+ $('leadPanel').classList.remove('hidden');$('leadPanel').scrollIntoView({behavior:'smooth'});
 }
-}
-$('leadPanel').classList.remove('hidden');
-$('leadPanel').scrollIntoView({behavior:'smooth'});
-}
-
-$('add').onclick=()=>openForm();
 $('cancel').onclick=()=>$('leadPanel').classList.add('hidden');
-
 $('leadForm').onsubmit=async e=>{
-e.preventDefault();
-const o={};
-for(const k of fields)o[k]=$(k).value||null;
-if(o.next_follow_up_at)o.next_follow_up_at=new Date(o.next_follow_up_at).toISOString();
-const id=$('leadId').value;
-const r=id?await db.from('leads').update(o).eq('id',id):await db.from('leads').insert(o);
-if(r.error){alert(r.error.message);return}
-$('leadPanel').classList.add('hidden');
-await load();
+ e.preventDefault();const o={};fields.forEach(k=>o[k]=$(k).value||null);
+ if(o.next_follow_up_at)o.next_follow_up_at=new Date(o.next_follow_up_at).toISOString();
+ const id=$('leadId').value;
+ const r=id?await db.from('leads').update(o).eq('id',id):await db.from('leads').insert(o);
+ if(r.error){alert(r.error.message);return}
+ $('leadPanel').classList.add('hidden');await load();
 };
-
-$('rows').addEventListener('click',e=>{
-const id=e.target.dataset.edit;
-if(id)openForm(leads.find(x=>x.id===id));
+document.addEventListener('click',async e=>{
+ const id=e.target.dataset.edit;
+ if(id){openForm(leads.find(x=>String(x.id)===String(id)));return}
+ const del=e.target.dataset.delete;
+ if(del){
+  if(!confirm('क्या इस duplicate record को स्थायी रूप से delete करना है? Original record सुरक्षित रहेगा।'))return;
+  const{error}=await db.from('leads').delete().eq('id',del);
+  if(error)alert(error.message);else await load();
+ }
 });
-
-$('rows').addEventListener('change',async e=>{
-const id=e.target.dataset.status;
-if(id){
-const{error}=await db.from('leads').update({sales_status:e.target.value}).eq('id',id);
-if(error)alert(error.message);
-await load();
-}
+$('leadRows').addEventListener('change',async e=>{
+ const id=e.target.dataset.status;if(!id)return;
+ const{error}=await db.from('leads').update({sales_status:e.target.value}).eq('id',id);
+ if(error)alert(error.message);await load();
 });
-
-['search','cityFilter','webFilter','salesFilter'].forEach(id=>
-$(id).addEventListener('input',render)
-);
 
 $('signin').onclick=async()=>{
-const{error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
-if(error)alert(error.message);else showApp();
+ const{error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+ if(error)alert(error.message);else showApp();
 };
-
 $('signup').onclick=async()=>{
-const{data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value});
-if(error)alert(error.message);
-else if(data.session)showApp();
-else alert('Account created. Check your email confirmation, then sign in.');
+ const{data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value});
+ if(error)alert(error.message);else if(data.session)showApp();else alert('Account created. Check your email, then sign in.');
 };
+function showApp(){$('auth').classList.add('hidden');$('app').classList.remove('hidden');load()}
+$('logout').onclick=async()=>{await db.auth.signOut();$('app').classList.add('hidden');$('auth').classList.remove('hidden')};
+db.auth.onAuthStateChange((event,session)=>{if(session?.user)showApp();else if(event==='SIGNED_OUT'){$('app').classList.add('hidden');$('auth').classList.remove('hidden')}});
+const{data:{session}}=await db.auth.getSession();if(session)showApp();
 
-function showApp(){
-$('auth').classList.add('hidden');
-$('app').classList.remove('hidden');
-load();
+function parseDelimited(input){
+ input=String(input||'').replace(/^\uFEFF/,'');
+ const sep=(input.split(/\r\n|\n|\r/)[0]||'').includes('\t')?'\t':',';
+ const rows=[];let row=[],v='',quote=false;
+ for(let i=0;i<input.length;i++){
+  const c=input[i];
+  if(c==='"'){if(quote&&input[i+1]==='"'){v+='"';i++}else quote=!quote}
+  else if(c===sep&&!quote){row.push(v);v=''}
+  else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&input[i+1]==='\n')i++;row.push(v);if(row.some(z=>z.trim()))rows.push(row);row=[];v=''}
+  else v+=c;
+ }
+ row.push(v);if(row.some(z=>z.trim()))rows.push(row);return rows;
 }
-
-$('logout').onclick=async()=>{
-await db.auth.signOut();
-$('app').classList.add('hidden');
-$('auth').classList.remove('hidden');
-};
-
-db.auth.onAuthStateChange((event,session)=>{
-if(session?.user)showApp();
-else if(event==='SIGNED_OUT'){
-$('app').classList.add('hidden');
-$('auth').classList.remove('hidden');
-}
-});
-
-const{data:{session}}=await db.auth.getSession();
-if(session)showApp();
-
-$('importOpen').onclick=()=>$('importPanel').classList.remove('hidden');
-$('cancelImport').onclick=()=>$('importPanel').classList.add('hidden');
-
-/* CSV/TSV parser: handles quoted commas, newlines, CRLF and blank rows */
-function parseDelimited(text){
-const input=String(text||'').replace(/^\uFEFF/,'');
-const firstLine=input.split(/\r\n|\n|\r/)[0]||'';
-const sep=firstLine.includes('\t')?'\t':',';
-const rows=[];
-let row=[],value='',quoted=false;
-
-for(let i=0;i<input.length;i++){
-const c=input[i];
-if(c==='"'){
-if(quoted&&input[i+1]==='"'){value+='"';i++;}
-else quoted=!quoted;
-}else if(c===sep&&!quoted){
-row.push(value);value='';
-}else if((c==='\n'||c==='\r')&&!quoted){
-if(c==='\r'&&input[i+1]==='\n')i++;
-row.push(value);
-if(row.some(v=>String(v).trim()!==''))rows.push(row);
-row=[];value='';
-}else{
-value+=c;
-}
-}
-row.push(value);
-if(row.some(v=>String(v).trim()!==''))rows.push(row);
-return rows;
-}
-
-const norm=s=>String(s||'').replace(/^\uFEFF/,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 $('doImport').onclick=async()=>{
-try{
-let raw=$('paste').value;
-if($('csvFile').files[0])raw=await $('csvFile').files[0].text();
-if(!raw.trim())return notice('Choose a CSV file or paste rows first.');
-
-const rows=parseDelimited(raw);
-if(rows.length<2)return notice('CSV read failed: header or data rows not found. Please check the selected file.');
-
-const headers=rows.shift().map(x=>String(x??'').trim());
-let added=0,dupes=0,skipped=0;
-
-for(const row of rows){
-const rawObj={};
-headers.forEach((h,i)=>rawObj[h]=String(row[i]??'').trim());
-
-const obj={};
-for(const[k,v]of Object.entries(rawObj))obj[norm(k)]=v;
-
-const get=(...keys)=>{
-for(const k of keys){
-const v=obj[norm(k)];
-if(v)return v.trim();
-}
-return '';
+ const btn=$('doImport');if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='Importing...';
+ try{
+  let raw=$('paste').value;
+  if($('csvFile').files[0])raw=await $('csvFile').files[0].text();
+  if(!raw.trim())throw Error('Choose a CSV file or paste rows first.');
+  const rows=parseDelimited(raw);if(rows.length<2)throw Error('Header and at least one data row are required.');
+  const headers=rows.shift().map(x=>x.trim());
+  const existingPhones=new Set(leads.map(x=>phoneKey(x)).filter(Boolean));
+  const existingNames=new Set(leads.map(nameCityKey));
+  let added=0,dupes=0,skipped=0;
+  for(const row of rows){
+   const rawObj={};headers.forEach((h,i)=>rawObj[h]=String(row[i]??'').trim());
+   const obj={};Object.entries(rawObj).forEach(([k,v])=>obj[norm(k)]=v);
+   const get=(...keys)=>{for(const k of keys){const v=obj[norm(k)];if(v)return v.trim()}return ''};
+   const name=get('business name','name','qBF1Pd','title','business');
+   if(!name){skipped++;continue}
+   const phone=get('phone','phone number','telephone','mobile');
+   const city=get('city','locality','town');
+   const category=get('category','type');
+   const address=get('address','full address');
+   const website=get('website','website url','site');
+   const maps=get('google maps url','maps url','hfpxzc href');
+   const candidate={business_name:name,phone,city};
+   const p=phoneKey(candidate),nk=nameCityKey(candidate);
+   if((p&&existingPhones.has(p))||existingNames.has(nk)){dupes++;continue}
+   const{error}=await db.from('leads').insert({
+    business_name:name,phone:phone||null,city:city||null,category:category||null,
+    area:address||null,address:address||null,google_maps_url:maps||null,
+    website_url:website||null,website_status:website?'available':'unknown',
+    sales_status:'new_lead',source:'instant_data_scraper',source_row:rawObj
+   });
+   if(error){skipped++;console.error(error)}else{
+    added++;if(p)existingPhones.add(p);existingNames.add(nk);
+   }
+  }
+  await load();
+  $('importInfo').textContent=`Import complete: ${added} added · ${dupes} possible duplicates skipped · ${skipped} skipped.`;
+ }catch(err){$('importInfo').textContent='Import error: '+err.message}
+ finally{btn.disabled=false;btn.textContent='Import Leads'}
 };
-
-const name=get('business name','name','qBF1Pd','title','business');
-if(!name){skipped++;continue;}
-
-const phone=get('phone','phone number','telephone','mobile');
-const city=get('city','locality','town');
-const category=get('category','type','W4Efsd');
-const address=get('address','full address','W4Efsd 3','W4Efsd3');
-const website=get('website','website url','site');
-const maps=get('google maps url','maps url','hfpxzc href','hfpxzc');
-
-const digits=phone.replace(/\D/g,'');
-const dup=leads.some(x=>
-(digits&&x.phone&&digits===String(x.phone).replace(/\D/g,''))||
-(!digits&&String(x.business_name||'').toLowerCase()===name.toLowerCase()&&String(x.city||'').toLowerCase()===city.toLowerCase())
-);
-
-if(dup){dupes++;continue;}
-
-const{error}=await db.from('leads').insert({
-business_name:name,
-phone:phone||null,
-city:city||null,
-category:category||null,
-area:address||null,
-address:address||null,
-google_maps_url:maps||null,
-website_url:website||null,
-website_status:website?'available':'unknown',
-sales_status:'new_lead',
-source:'instant_data_scraper',
-source_row:rawObj
-});
-
-if(error){skipped++;console.error(error);}
-else added++;
-}
-
-await load();
-notice('Import complete: '+added+' added · '+dupes+' possible duplicates skipped · '+skipped+' skipped.');
-}catch(err){
-console.error(err);
-notice('Import error: '+(err?.message||String(err)));
-}
-};
-
 $('export').onclick=()=>{
-const cols=fields;
-const csv=[cols.join(','),...leads.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
-const a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
-a.download='KTS_CRM_Leads.csv';
-a.click();
-URL.revokeObjectURL(a.href);
+ const csv=[fields.join(','),...leads.map(x=>fields.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='KTS_CRM_Leads.csv';a.click();URL.revokeObjectURL(a.href);
 };
 </script>
 </body>
