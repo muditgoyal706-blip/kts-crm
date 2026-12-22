@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -64,12 +65,18 @@ $('logout').onclick=async()=>{await db.auth.signOut();$('app').classList.add('hi
 db.auth.onAuthStateChange((event,session)=>{if(session?.user)showApp();else if(event==='SIGNED_OUT'){$('app').classList.add('hidden');$('auth').classList.remove('hidden')}});
 const{data:{session}}=await db.auth.getSession();if(session)showApp();
 $('importOpen').onclick=()=>$('importPanel').classList.remove('hidden');$('cancelImport').onclick=()=>$('importPanel').classList.add('hidden');
-function parseDelimited(t){const lines=t.trim().split(/\\r?\\n/);const sep=lines[0].includes('\\t')?'\\t':',';return lines.map(line=>{let a=[],v='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&quoted){v+='"';i++}else if(c==='"')quoted=!quoted;else if(c===sep&&!quoted){a.push(v);v=''}else v+=c}a.push(v);return a})}
+function parseDelimited(t){const lines=t.trim().split(/\r?\n/);const sep=lines[0].includes('\t')?'\t':',';return lines.map(line=>{let a=[],v='',quoted=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&line[i+1]==='"'&&quoted){v+='"';i++}else if(c==='"')quoted=!quoted;else if(c===sep&&!quoted){a.push(v);v=''}else v+=c}a.push(v);return a})}
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 $('doImport').onclick=async()=>{let raw=$('paste').value;if($('csvFile').files[0])raw=await $('csvFile').files[0].text();if(!raw.trim())return notice('Choose a CSV file or paste rows first.');const rows=parseDelimited(raw);if(rows.length<2)return notice('Header and at least one data row are required.');const headers=rows.shift().map(x=>x.trim());let added=0,dupes=0,skipped=0;
-for(const row of rows){const rawObj={};headers.forEach((h,i)=>rawObj[h]=row[i]||'');const obj={};for(const[k,v]of Object.entries(rawObj))obj[norm(k)]=v;const get=(...keys)=>{for(const k of keys)if(obj[norm(k)])return obj[norm(k)].trim();return''};const name=get('business name','name','qBF1Pd','title','business');if(!name){skipped++;continue}const phone=get('phone','phone number','telephone'),city=get('city','locality','town'),category=get('category','type'),address=get('address','full address'),website=get('website','website url','site');const digits=phone.replace(/\\D/g,'');
-const dup=leads.some(x=>(digits&&x.phone&&digits===String(x.phone).replace(/\\D/g,''))||(!digits&&x.business_name.toLowerCase()===name.toLowerCase()&&String(x.city||'').toLowerCase()===city.toLowerCase()));if(dup){dupes++;continue}
-const{error}=await db.from('leads').insert({business_name:name,phone:phone||null,city:city||null,category:category||null,address:address||null,website_url:website||null,website_status:website?'available':'unknown',source:'instant_data_scraper',source_row:rawObj});if(error)skipped++;else added++}
+for(const row of rows){const rawObj={};headers.forEach((h,i)=>rawObj[h]=row[i]||'');const obj={};for(const[k,v]of Object.entries(rawObj))obj[norm(k)]=v;
+const get=(...keys)=>{for(const k of keys)if(obj[norm(k)])return obj[norm(k)].trim();return''};
+const name=get('business name','name','qBF1Pd','title','business');if(!name){skipped++;continue}
+const phone=get('phone','phone number','telephone'),city=get('city','locality','town'),category=get('category','type','W4Efsd'),address=get('address','full address','W4Efsd 3','W4Efsd3'),website=get('website','website url','site'),maps=get('google maps url','maps url','hfpxzc href','hfpxzc');
+const digits=phone.replace(/\D/g,'');
+const dup=leads.some(x=>(digits&&x.phone&&digits===String(x.phone).replace(/\D/g,''))||(!digits&&x.business_name.toLowerCase()===name.toLowerCase()&&String(x.city||'').toLowerCase()===city.toLowerCase()));
+if(dup){dupes++;continue}
+const{error}=await db.from('leads').insert({business_name:name,phone:phone||null,city:city||null,category:category||null,area:address||null,address:address||null,google_maps_url:maps||null,website_url:website||null,website_status:website?'available':'unknown',source:'instant_data_scraper',source_row:rawObj});
+if(error)skipped++;else added++}
 await load();notice('Added '+added+' · possible duplicates skipped '+dupes+' · skipped '+skipped)};
-$('export').onclick=()=>{const cols=fields;const csv=[cols.join(','),...leads.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='KTS_CRM_Leads.csv';a.click();URL.revokeObjectURL(a.href)};
+$('export').onclick=()=>{const cols=fields;const csv=[cols.join(','),...leads.map(x=>cols.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='KTS_CRM_Leads.csv';a.click();URL.revokeObjectURL(a.href)};
 </script></body></html>
